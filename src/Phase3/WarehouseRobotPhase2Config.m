@@ -42,7 +42,7 @@ C.Test.SpawnOffset=[0 0];       % target-only [dx dy] scene displacement [m]
 % Diagnostic mode records measurement/IK/FK evidence only. It does not feed
 % any truth value into the controller or alter a command/state transition.
 C.Debug.Enabled=true;
-C.Debug.SnapshotDir='C:\WarehouseRobotics\debug';
+C.Debug.SnapshotDir=P3.debug;
 if ~isfolder(C.Debug.SnapshotDir), mkdir(C.Debug.SnapshotDir); end
 
 % Shared shelf kit geometry. Changing level/slot moves the visual target and

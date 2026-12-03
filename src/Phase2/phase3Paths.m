@@ -1,7 +1,7 @@
 function P = phase3Paths()
 %PHASE3PATHS  One place for the Phase 2 folders.  Environment variable P3_ROOT overrides the project root (used by the headless tests).
 root = getenv('P3_ROOT');
-if isempty(root), root = 'C:\WarehouseRobotics'; end
+if isempty(root), root = fileparts(fileparts(fileparts(mfilename('fullpath')))); end
 P.root   = root;
 P.data   = fullfile(root,'data','Phase2');
 P.layout = fullfile(P.data,'warehouse_layout.mat');   % Phase 2 copy

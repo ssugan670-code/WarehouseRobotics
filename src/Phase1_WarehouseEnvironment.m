@@ -13,8 +13,9 @@
 
 function WH = Phase1_WarehouseEnvironment()
 
-cd('C:\WarehouseRobotics');
-addpath(genpath('C:\WarehouseRobotics'));
+root = fileparts(fileparts(mfilename('fullpath')));   % repository root, one level above src
+cd(root);
+addpath(genpath(root));
 
 fprintf('==============================================\n');
 fprintf('  Warehouse Robotics Simulation - Phase 1\n');

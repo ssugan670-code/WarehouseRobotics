@@ -1,6 +1,7 @@
 function C = WarehouseRobotPhase2Config()
 %WAREHOUSEROBOTPHASE2CONFIG Single source of Phase 2 geometry and timing.
-layoutFile='C:\WarehouseRobotics\data\warehouse_layout.mat';
+root=fileparts(fileparts(fileparts(mfilename('fullpath'))));   % repository root, two levels above src\Phase2 base
+layoutFile=fullfile(root,'data','warehouse_layout.mat');
 assert(isfile(layoutFile),'Phase2:MissingLayout','Missing %s.',layoutFile);
 S=load(layoutFile,'WH'); C.WH=S.WH;
 
@@ -42,7 +43,7 @@ C.Test.SpawnOffset=[0 0];       % target-only [dx dy] scene displacement [m]
 % Diagnostic mode records measurement/IK/FK evidence only. It does not feed
 % any truth value into the controller or alter a command/state transition.
 C.Debug.Enabled=true;
-C.Debug.SnapshotDir='C:\WarehouseRobotics\debug';
+C.Debug.SnapshotDir=fullfile(root,'debug');
 if ~isfolder(C.Debug.SnapshotDir), mkdir(C.Debug.SnapshotDir); end
 
 % Shared shelf kit geometry. Changing level/slot moves the visual target and

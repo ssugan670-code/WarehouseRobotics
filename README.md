@@ -64,7 +64,7 @@ I followed the same sequence of steps for every task. The picture shows it from 
 
 The fleet manager (steps 1 to 4) decides who does the job and by which route. The robot controller (steps 5 to 9) carries it out, and the sensing layer supports steps 5 and 6. A fault in step 7 or 9 does not stop the robot for good, because the recovery logic gives the task a new slot or puts it back into the queue.
 
-I tested each phase before I started the next one. The Phase 2 controller runs without any change in every robot of Phase 3, and this saved a lot of debugging time.
+I tested each phase before I started the next one. The same controller class is used in every robot of Phase 3. It is extended with a fleet mode that is selected by the robot id (`RobotId`), and this saved a lot of debugging time.
 
 ---
 
@@ -136,7 +136,7 @@ A robot with a box and an extended arm is larger than its chassis circle. I ther
 
 $$d_{ij}=\lVert p_i-p_j\rVert-\rho_i-\rho_j$$
 
-where $d_{ij}$ is the effective distance between robots $i$ and $j$, $p$ is the robot centre and $\rho$ is the reach beyond the chassis circle (0.6 m for a carried box and 0.5 m for the extended arm). A robot slows down at $d_{ij}<r_i+r_j+0.27$ m and stops at $d_{ij}<r_i+r_j+0.12$ m, where $r$ is the chassis radius. The summary of a run counts a near miss below 1.17 m and a collision below 0.90 m.
+where $d_{ij}$ is the effective distance between robots $i$ and $j$, $p$ is the robot centre and $\rho$ is the reach beyond the chassis circle (0.6 m for a carried box and 0.5 m for the extended arm). With $R=0.45$ m (the safety radius of the chassis circle) and $2R=0.90$ m, the slow-down band starts at $d_{ij}<2R+0.65=1.55$ m. A robot never drives towards another robot closer than the hard safety bubble $2R+0.27=1.17$ m, and the robots stop at $2R+0.12=1.02$ m. The summary of a run counts a near miss below 1.17 m and a collision below 0.90 m.
 
 ### 6.5 Camera projection
 
@@ -240,16 +240,16 @@ Each run writes its files to `data\Phase3\out`. The `Summary` folder holds the f
 
 ## 9. How to run
 
-1. Download this repository as a ZIP file and extract it. GitHub names the folder `WarehouseRobotics-main`, so please rename it to `WarehouseRobotics` and move it to `C:\WarehouseRobotics`. The code uses this folder as the project root.
+1. Download this repository as a ZIP file and extract it. You can also clone it with Git. The folder can have any name and can be anywhere, because the code finds the project root from the location of its own files. Nothing has to be renamed or moved.
 2. Start MATLAB R2024b and run these commands.
 
    ```matlab
-   cd C:\WarehouseRobotics\src\Phase3
+   cd src/Phase3      % run this from the repository folder
    addpath(pwd)
    phase3
    ```
 
-3. Wait until the 3-D window and the 2-D map open. Then choose a mode.
+3. Wait until the 3-D window and the 2-D map open. Then choose a mode. To skip this choice, start with one command instead, for example `phase3 robots 6 mode auto`.
    - `p3 mode auto` creates put-away and retrieve tasks by itself, and the run ends after the last task.
    - `p3 mode manual` lets you type each job, and all jobs run in parallel.
    - `p3 mode batch` lets you queue jobs for each robot, and nothing moves until you type `p3 go`.
@@ -287,25 +287,25 @@ I used two free generative AI tools, Claude and Codex, as coding assistants. Cla
 
 ```
 WarehouseRobotics/
-├── data/            Layout and run outputs
-├── debug/           Diagnostic snapshots
-├── docs/            Additional documents
-├── media/           Pictures and animations
-├── models/          Simulink models
-├── robot rec/       Recordings of the robot camera
-├── slprj/           Simulink cache (generated)
-├── src/
-│   ├── Phase1/      Environment
-│   ├── Phase2/      One robot
-│   └── Phase3/      Six robots
-├── tests/           Headless tests of the fleet logic
-├── worlds/          World files
-├── FULL_PROJECT_README.md
-├── LICENSE
-├── README.md
-└── SAMPLE_TASKS.txt
+|-- data/            Layout and run outputs (data/Phase1 to data/Phase3)
+|-- debug/           Diagnostic snapshots
+|-- media/           Pictures and animations
+|-- robot rec/       Recordings of the robot camera
+|-- slprj/           Simulink cache (generated)
+|-- src/
+|   |-- Phase1/      Environment, with the model WarehouseEnvSim.slx
+|   |-- Phase2/      One robot, with the model WarehousePhase2Sim.slx
+|   |-- Phase2 base/ Earlier single-robot version of Phase 2, kept for reference
+|   `-- Phase3/      Six robots, with WarehouseFleetSim.slx and WarehouseRobotSim.slx
+|       `-- tests/   Headless tests of the fleet logic
+|-- worlds/          World file warehouse.wrl
+|-- FULL_PROJECT_README.md
+|-- LICENSE
+|-- README.md
+`-- SAMPLE_TASKS.txt
 ```
 
+The Simulink models are in the Phase folders, and the tests are in `src/Phase3/tests`.
 ---
 
 ## 13. Project video

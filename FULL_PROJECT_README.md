@@ -89,7 +89,7 @@ I followed the same sequence of steps for every task. The picture shows it from 
 
 
 
-I tested each phase before I started the next one. The Phase 2 controller `WarehouseRobotControlSystemV23` runs without any change in every robot of Phase 3, and this saved a lot of debugging time. The following parts describe how I built each phase.
+I tested each phase before I started the next one. The same controller class `WarehouseRobotControlSystemV23` is used in every robot of Phase 3. It is extended with a fleet mode that is selected by the robot id (`RobotId`), and this saved a lot of debugging time. The following parts describe how I built each phase.
 
 ### 3.1 Phases
 
@@ -646,17 +646,17 @@ A robot with a box and an extended arm is larger than its chassis circle. I ther
 
 $$d_{ij}=\lVert p_i-p_j\rVert-\rho_i-\rho_j$$
 
-where $d_{ij}$ is the effective distance between robots $i$ and $j$, $p$ is the robot centre and $\rho$ is the reach beyond the chassis circle (0.6 m for a carried box and 0.5 m for the extended arm). A robot slows down at $d_{ij}<r_i+r_j+0.27$ m and stops at $d_{ij}<r_i+r_j+0.12$ m, where $r$ is the chassis radius. The summary of a run counts a near miss below 1.17 m and a collision below 0.90 m.
+where $d_{ij}$ is the effective distance between robots $i$ and $j$, $p$ is the robot centre and $\rho$ is the reach beyond the chassis circle (0.6 m for a carried box and 0.5 m for the extended arm). With $R=0.45$ m (the safety radius of the chassis circle) and $2R=0.90$ m, the slow-down band starts at $d_{ij}<2R+0.65=1.55$ m. A robot never drives towards another robot closer than the hard safety bubble $2R+0.27=1.17$ m, and the robots stop at $2R+0.12=1.02$ m. The summary of a run counts a near miss below 1.17 m and a collision below 0.90 m.
 
 **Calculation**
 
 Example: the centres of two robots are 2.50 m apart, robot 1 carries a box ($\rho_1=0.6$ m) and robot 2 has its arm extended ($\rho_2=0.5$ m).
 
-$$\begin{aligned}d_{12}&=2.50-0.6-0.5=1.40\ \text{m}\\ 1.40\ \text{m}&>1.17\ \text{m} &&\Rightarrow\ \text{no near miss, no slow-down}\\ d_{12}&=1.90-0.6-0.5=0.80\ \text{m}\\ 0.80\ \text{m}&<0.90\ \text{m} &&\Rightarrow\ \text{collision}\end{aligned}$$
+$$\begin{aligned}d_{12}&=2.50-0.6-0.5=1.40\ \text{m}\\ 1.40\ \text{m}&>1.17\ \text{m} &&\Rightarrow\ \text{slow-down band (below 1.55 m), no near miss}\\ d_{12}&=1.90-0.6-0.5=0.80\ \text{m}\\ 0.80\ \text{m}&<0.90\ \text{m} &&\Rightarrow\ \text{collision}\end{aligned}$$
 
 *Evaluated in every control step, for every pair of robots.*
 
-**Use of the result:** At 1.40 m both robots keep driving normally, and at 0.80 m the run counts a collision.
+**Use of the result:** At 1.40 m both robots slow down but keep driving, and at 0.80 m the run counts a collision.
 
 ### 6.5 Camera projection
 
@@ -928,16 +928,16 @@ All files of a run are written to `data\Phase3\out`. The `Summary` folder holds 
 
 ## 9. How to run
 
-1. Download this repository as a ZIP file and extract it. GitHub names the folder `WarehouseRobotics-main`, so please rename it to `WarehouseRobotics` and move it to `C:\WarehouseRobotics`. The code uses this folder as the project root.
+1. Download this repository as a ZIP file and extract it. You can also clone it with Git. The folder can have any name and can be anywhere, because the code finds the project root from the location of its own files. Nothing has to be renamed or moved.
 2. Start MATLAB R2024b and run these commands.
 
    ```matlab
-   cd C:\WarehouseRobotics\src\Phase3
+   cd src/Phase3      % run this from the repository folder
    addpath(pwd)
    phase3
    ```
 
-3. Wait until the 3-D window and the 2-D map open. Then choose a mode.
+3. Wait until the 3-D window and the 2-D map open. Then choose a mode. To skip this choice, start with one command instead, for example `phase3 robots 6 mode auto`.
 4. Type `p3 help` to see all commands. For ready-made task sets (10 sets for Manual mode and 10 sets for Batch mode, from 4 to 18 tasks), copy and paste from [SAMPLE_TASKS.txt](SAMPLE_TASKS.txt).
 5. Type `p3 end` to finish a run or `p3 stop` to stop it at once.
 
@@ -1000,7 +1000,7 @@ I tested the project in two ways. I ran every mode in MATLAB with the Unreal Eng
 - M\* assumes equal speed for all robots and plans without waiting. The speed layer adds the waiting.
 - The reset step of the `perf full` mode uses the simulator pose. A real robot would need global localization.
 - The camera measurement can drive the arm target (`C.Sense.CamPlan = 'camera'`). The default uses the exact box position in the robot frame.
-- The code uses `C:\WarehouseRobotics` as the project root. The environment variable `P3_ROOT` changes it for Phase 3.
+- The code finds the project root from the location of its own files, so the repository can be cloned anywhere. The environment variable `P3_ROOT` still overrides it for Phase 3.
 - A real robot would need the ROS Toolbox interface and the vendor API of the Kinova arm.
 
 ---
@@ -1027,25 +1027,25 @@ I follow the Generative AI Guidelines of the MathWorks Challenge Projects, and I
 
 ```
 WarehouseRobotics/
-├── data/            Layout and run outputs
-├── debug/           Diagnostic snapshots
-├── docs/            Additional documents
-├── media/           Pictures and animations
-├── models/          Simulink models
-├── robot rec/       Recordings of the robot camera
-├── slprj/           Simulink cache (generated)
-├── src/
-│   ├── Phase1/      Environment
-│   ├── Phase2/      One robot
-│   └── Phase3/      Six robots
-├── tests/           Headless tests of the fleet logic
-├── worlds/          World files
-├── FULL_PROJECT_README.md
-├── LICENSE
-├── README.md
-└── SAMPLE_TASKS.txt
+|-- data/            Layout and run outputs (data/Phase1 to data/Phase3)
+|-- debug/           Diagnostic snapshots
+|-- media/           Pictures and animations
+|-- robot rec/       Recordings of the robot camera
+|-- slprj/           Simulink cache (generated)
+|-- src/
+|   |-- Phase1/      Environment, with the model WarehouseEnvSim.slx
+|   |-- Phase2/      One robot, with the model WarehousePhase2Sim.slx
+|   |-- Phase2 base/ Earlier single-robot version of Phase 2, kept for reference
+|   `-- Phase3/      Six robots, with WarehouseFleetSim.slx and WarehouseRobotSim.slx
+|       `-- tests/   Headless tests of the fleet logic
+|-- worlds/          World file warehouse.wrl
+|-- FULL_PROJECT_README.md
+|-- LICENSE
+|-- README.md
+`-- SAMPLE_TASKS.txt
 ```
 
+The Simulink models are in the Phase folders, and the tests are in `src/Phase3/tests`.
 ---
 
 ## 13. Project video

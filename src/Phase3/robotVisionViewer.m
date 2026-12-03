@@ -32,7 +32,7 @@ try
         try, robot=helperBuildMobileManipulator(); catch, robot=[]; end
         if record
             try, root=fileparts(C.Debug.SnapshotDir); catch, root=fullfile(pwd,'..'); end
-            base=fullfile(root,'robot rec');                                  % C:\WarehouseRobotics\robot rec
+            base=fullfile(root,'robot rec');                                  % <repo>\robot rec
             dirV=fullfile(base,'videos'); dirL=fullfile(base,'robot logs');
             if ~isfolder(dirV), mkdir(dirV); end
             if ~isfolder(dirL), mkdir(dirL); end
