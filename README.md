@@ -136,7 +136,7 @@ A robot with a box and an extended arm is larger than its chassis circle. I ther
 
 $$d_{ij}=\lVert p_i-p_j\rVert-\rho_i-\rho_j$$
 
-where $d_{ij}$ is the effective distance between robots $i$ and $j$, $p$ is the robot centre and $\rho$ is the reach beyond the chassis circle (0.6 m for a carried box and 0.5 m for the extended arm). With $R=0.45$ m (the safety radius of the chassis circle) and $2R=0.90$ m, the slow-down band starts at $d_{ij}<2R+0.65=1.55$ m. A robot never drives towards another robot closer than the hard safety bubble $2R+0.27=1.17$ m, and the robots stop at $2R+0.12=1.02$ m. The summary of a run counts a near miss below 1.17 m and a collision below 0.90 m.
+where $d_{ij}$ is the effective distance between robots $i$ and $j$, $p$ is the robot centre and $\rho$ is the reach beyond the chassis circle (0.6 m for a carried box and 0.5 m for the extended arm). With $R=0.45$ m (the safety radius of the chassis circle) and $2R=0.90$ m, the slow-down band starts at $d_{ij}<2R+0.65=1.55$ m. The robot without right of way stops at $d_{ij}<2R+0.27=1.17$ m, and both robots stop at $d_{ij}<2R+0.12=1.02$ m. The summary of a run counts a near miss below 1.17 m and a collision below 0.90 m.
 
 ### 6.5 Camera projection
 
