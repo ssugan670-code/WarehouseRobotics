@@ -1,7 +1,7 @@
 SAMPLE TASKS FOR PHASE 3
 ========================
 Copy one line at a time into the MATLAB Command Window.
-Start first:   cd C:\WarehouseRobotics\src\Phase3 ; addpath(pwd) ; phase3
+Start first:   cd src/Phase3 ; addpath(pwd) ; phase3
 Use ONE set per run. There are 10 manual sets (M1 to M10) and 10 batch sets (B1 to B10). Wait for the 3-D window and the 2-D map before you type.
 
 Notes

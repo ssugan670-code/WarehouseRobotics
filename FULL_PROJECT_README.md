@@ -993,7 +993,7 @@ My laptop cannot handle heavy add-ons at a usable frame rate, so I left several 
 
 Sometimes a robot waits for a while or two robots pass each other closely in the 3-D window. This comes from the compact demonstration warehouse with its narrow aisles. It is not a fault of the robots. With a wider layout, which needs only a new layout function, the robots run without such waits.
 
-I tested the project in two ways. I ran every mode in MATLAB with the Unreal Engine scene and read the summary, task and event files after every run. The folder `tests` also contains `WorldSim.m`, a headless test world that runs the real `Phase3Fleet` code with simulated robots and checks random scenarios for collisions, minimum distance and long stops. It cannot test the arm, the inverse kinematics, AMCL or the Unreal scene, so I checked these parts in MATLAB only.
+I tested the project in two ways. I ran every mode in MATLAB with the Unreal Engine scene and read the summary, task and event files after every run. The folder `src/Phase3/tests` also contains `WorldSim.m`, a headless test world that runs the real `Phase3Fleet` code with simulated robots and checks random scenarios for collisions, minimum distance and long stops. It cannot test the arm, the inverse kinematics, AMCL or the Unreal scene, so I checked these parts in MATLAB only.
 
 ### Scope and future work
 
@@ -1046,6 +1046,7 @@ WarehouseRobotics/
 ```
 
 The Simulink models are in the Phase folders, and the tests are in `src/Phase3/tests`.
+
 ---
 
 ## 13. Project video
